@@ -8,8 +8,8 @@ Static site. No build step: every file here is served as-is.
 | `services.html` `portfolio.html` `about.html` `contact.html` | Inner pages |
 | `styles.css` | Single stylesheet for all pages |
 | `script.js` | Mobile nav, portfolio filters, quote-form mailto |
-| `projects/<slug>/` | Project renders, one folder per portfolio project |
-| `team/` | Headshots used in the About page's Key People section |
+| `projects/<slug>/` | Project renders (WebP), one folder per portfolio project |
+| `team/` | Headshots (WebP) used in the About page's Key People section |
 | `.nojekyll` | Tells GitHub Pages to serve files verbatim |
 
 ## Publishing (GitHub Pages)
@@ -31,7 +31,7 @@ Then tick **Enforce HTTPS** in Settings → Pages.
 
 ## Adding a portfolio project
 
-1. Drop the renders in `projects/<new-slug>/`, named `<thing>-view-01.jpg` upward.
+1. Drop the renders in `projects/<new-slug>/`, named `<thing>-view-01.webp` upward (WebP, max 1200 px, quality ~72).
 2. In `portfolio.html`, copy an existing `<div class="featured-project">` block,
    swap the title, image paths, alt text, body copy and `fp-tags`.
 3. Copy a `<div class="portfolio-item">` card into the `grid grid-3` below and
