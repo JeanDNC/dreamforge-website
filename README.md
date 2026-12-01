@@ -8,7 +8,9 @@ Static site. No build step: every file here is served as-is.
 | `services.html` `portfolio.html` `about.html` `contact.html` | Inner pages |
 | `styles.css` | Single stylesheet for all pages |
 | `script.js` | Mobile nav, portfolio filters, quote-form mailto |
-| `projects/<slug>/` | Project renders (WebP), one folder per portfolio project |
+| `portfolio.html` | Project index — one card per project, links into `projects/` |
+| `projects/<slug>/index.html` | One project page: lead shot, write-up, spec tags, full gallery |
+| `projects/<slug>/*.webp` | That project's renders, beside its page |
 | `team/` | Headshots (WebP) used in the About page's Key People section |
 | `.nojekyll` | Tells GitHub Pages to serve files verbatim |
 
@@ -31,8 +33,17 @@ Then tick **Enforce HTTPS** in Settings → Pages.
 
 ## Adding a portfolio project
 
-1. Drop the renders in `projects/<new-slug>/`, named `<thing>-view-01.webp` upward (WebP, max 1200 px, quality ~72).
-2. In `portfolio.html`, copy an existing `<div class="featured-project">` block,
-   swap the title, image paths, alt text, body copy and `fp-tags`.
-3. Copy a `<div class="portfolio-item">` card into the `grid grid-3` below and
-   point its `background-image` at the lead render.
+1. Make `projects/<new-slug>/` and drop the renders in, named `<thing>-view-01.webp`
+   upward (WebP, max 1200 px, quality ~72). Convert with:
+   `magick in.jpg -resize '1200x1200>' -quality 72 -strip out.webp`
+2. Copy an existing `projects/<slug>/index.html` into the new folder and edit:
+   `<title>`, the meta description, the `<h1>`, the lead `.project-shot` image,
+   the `.project-body` copy, the `.fp-tags` chips, and the `.fp-images` gallery
+   (one `<span class="lb"><img ...></span>` per render, with real alt text).
+   Image paths are bare filenames — the page sits in the same folder.
+3. Fix the `.projectnav` prev/next links in the new page, and in the two pages it
+   now sits between.
+4. Add a card to the `.pgrid` in `portfolio.html`, pointing at `projects/<new-slug>/`.
+
+Source renders live outside the repo (keep the originals in your own archive;
+`Source Files/` is gitignored). Nothing is generated or built — edit the HTML directly and push.

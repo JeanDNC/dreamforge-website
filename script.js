@@ -75,4 +75,22 @@ document.addEventListener("DOMContentLoaded", function () {
       a.classList.add("active");
     }
   });
+
+  // Project gallery lightbox (project pages only)
+  var lb = document.getElementById("lightbox");
+  if (lb) {
+    var lbImg = lb.querySelector("img");
+    document.addEventListener("click", function (e) {
+      var shot = e.target.closest(".fp-images .lb");
+      if (shot) {
+        var im = shot.querySelector("img");
+        if (im) { lbImg.src = im.src; lbImg.alt = im.alt; lb.hidden = false; }
+        return;
+      }
+      if (e.target.closest("#lightbox")) { lb.hidden = true; }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { lb.hidden = true; }
+    });
+  }
 });

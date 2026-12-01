@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# render archive, not website content
+Source Files/
+*.zip
