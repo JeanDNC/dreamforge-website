@@ -1,0 +1,38 @@
+# DreamForge Engineering — website
+
+Static site. No build step: every file here is served as-is.
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Home |
+| `services.html` `portfolio.html` `about.html` `contact.html` | Inner pages |
+| `styles.css` | Single stylesheet for all pages |
+| `script.js` | Mobile nav, portfolio filters, quote-form mailto |
+| `projects/<slug>/` | Project renders, one folder per portfolio project |
+| `team/` | Headshots used in the About page's Key People section |
+| `.nojekyll` | Tells GitHub Pages to serve files verbatim |
+
+## Publishing (GitHub Pages)
+
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**,
+branch `main`, folder `/ (root)`. Live within a minute or two at
+`https://<user>.github.io/<repo>/`.
+
+### Custom domain
+
+Add a file named `CNAME` at the repo root containing only the domain
+(e.g. `dreamforge-eng.com`), then point the domain's DNS at GitHub:
+
+- apex domain: four `A` records → `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153`, `185.199.111.153`
+- `www` subdomain: one `CNAME` record → `<user>.github.io`
+
+Then tick **Enforce HTTPS** in Settings → Pages.
+
+## Adding a portfolio project
+
+1. Drop the renders in `projects/<new-slug>/`, named `<thing>-view-01.jpg` upward.
+2. In `portfolio.html`, copy an existing `<div class="featured-project">` block,
+   swap the title, image paths, alt text, body copy and `fp-tags`.
+3. Copy a `<div class="portfolio-item">` card into the `grid grid-3` below and
+   point its `background-image` at the lead render.
