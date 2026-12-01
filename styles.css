@@ -793,6 +793,30 @@ footer {
   .person-creds { justify-content: flex-start; }
 }
 
+
+/* ---------- Split figure (image beside body copy) ---------- */
+.split-figure { margin: 0; }
+
+.split-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.split-figure figcaption {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  margin-top: 14px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
